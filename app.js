@@ -14,6 +14,7 @@ const ExpressError = require("./utils/ExpressError");
 const Review = require("./models/reviews.js");
 const {listingSchema,reviewSchema} = require("./schema.js");
 const session = require("express-session");
+const MongoStore = require("connect-mongo");
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
@@ -23,17 +24,18 @@ const listings = require("./routes/listings.js");
 const reviews = require("./routes/reviews.js");
 const user = require("./routes/user.js");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+//const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+const dbUrl = process.env.ATLASDB_URL;
 
 main()
  .then(() =>{
-  console.log("connected to DB");
+  console.log("✅ Connected to MongoDB Atlas successfully");
 }).catch((err) =>{
-  console.log(err);
+  console.log("❌ Database connection failed:", err.message);
 });
 
 async function main(){
-  await mongoose.connect(MONGO_URL);
+  await mongoose.connect(dbUrl);
 }
 
 app.set("view engine" , "ejs");
@@ -43,8 +45,21 @@ app.use(methodOverride("_method"));
 app.engine('ejs',ejsMate);
 app.use(express.static(path.join(__dirname,"/public")));
 
+const store = MongoStore.create({
+  mongoUrl: dbUrl,
+  crypto:{
+    secret: "mysupersecretcode"
+  },
+  touchAfter: 24*3600,
+});
+
+store.on("error", function(e){
+  console.log("Session store error", e);
+});
+
 const sessionOptions = {
-  secret: "mysupersecretcode", 
+  store,
+  secret: process.env.SESSION_SECRET || "mysupersecretcode", 
   resave: false,               
   saveUninitialized: true,     
   cookie: {
@@ -95,6 +110,6 @@ app.use((err,req,res,next)=>{
   res.status(statusCode).render("error.ejs",{message});
 });
 
-app.listen(8080,() => {
-  console.log("server is lisiting to port 8080");
+app.listen(process.env.PORT || 8080,() => {
+  console.log(`🚀 Server is listening to port ${process.env.PORT || 8080}`);
 });

@@ -1,8 +1,26 @@
 const Listing = require("../models/listing");
 
 module.exports.index = async (req,res) =>{
-    const allListings = await Listing.find({});
-    res.render("listings/index.ejs" , {allListings});
+    const { category, search } = req.query;
+    let filter = {};
+    
+    if (category) {
+        filter.category = category;
+    }
+    
+    if (search) {
+        // Search in title, description, location, country, and category
+        filter.$or = [
+            { title: { $regex: search, $options: 'i' } },
+            { description: { $regex: search, $options: 'i' } },
+            { location: { $regex: search, $options: 'i' } },
+            { country: { $regex: search, $options: 'i' } },
+            { category: { $regex: search, $options: 'i' } }
+        ];
+    }
+    
+    const allListings = await Listing.find(filter);
+    res.render("listings/index.ejs" , {allListings, selectedCategory: category, searchQuery: search});
 };
 
 module.exports.renderNewForm = (req,res)=>{

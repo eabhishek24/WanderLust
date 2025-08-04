@@ -22,6 +22,7 @@ const sampleListings = [
     price: 1200,
     location: "New York City",
     country: "United States",
+
   },
   {
     title: "Mountain Retreat",
@@ -94,6 +95,7 @@ const sampleListings = [
     price: 3500,
     location: "Los Angeles",
     country: "United States",
+
   },
   {
     title: "Ski-In/Ski-Out Chalet",

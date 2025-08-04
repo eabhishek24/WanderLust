@@ -17,11 +17,12 @@ async function main(){
 
 const initDB = async () =>{
     await Listing.deleteMany({});
-    initData.data = initData.data.map((obj) => ({...obj, owner: "67fda4dd5b8b6adb88413628"}));   //Abhishek vali object Id.
+    initData.data = initData.data.map((obj) => ({...obj, owner: "6803f2e58d33cef64fb7e7fb"}));   
     await Listing.insertMany(initData.data);
     console.log("data was initialized");
 };
 
 initDB();
 
-
+// author, pass -> author
+// admin , pass -> admin

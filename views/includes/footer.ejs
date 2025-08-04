@@ -1,15 +1,70 @@
 <footer>
     <div class="f-info">
         <div class="f-socials">
-            <i class="fa-brands fa-github"></i>
-            <i class="fa-brands fa-x-twitter"></i>
-            <i class="fa-brands fa-linkedin"></i>
-            <i class="fa-solid fa-envelope"></i>
+            <a href="https://github.com/eabhishek24" target="_blank" title="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/abhishek-dubey-489956324/" target="_blank" title="LinkedIn">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+            <a href="https://www.instagram.com/isabhishekk_" target="_blank" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="mailto:top4rules@gmail.com" title="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
         </div>
-        <div>&copy; Wanderlust Private Limited</div>
+        <div class="f-info-brand"><strong>Abhishek Dubey</strong></div>
         <div class="f-info-links">
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
+            <a href="#" onclick="showPrivacyPolicy()">Privacy</a>
+            <a href="#" onclick="showTermsOfService()">Terms</a>
         </div>
     </div>
 </footer>
+
+<script>
+// Error handling for Privacy and Terms
+function showPrivacyPolicy() {
+    try {
+        // You can replace this with actual privacy policy content or redirect
+        alert('Privacy Policy\n\nThis privacy policy describes how Wanderlust collects, uses, and protects your personal information when you use our travel accommodation platform.\n\nFor detailed information, please contact us at top4rules@gmail.com');
+    } catch (error) {
+        console.error('Error showing privacy policy:', error);
+        alert('Privacy policy information is currently unavailable. Please contact us at top4rules@gmail.com for more information.');
+    }
+}
+
+function showTermsOfService() {
+    try {
+        // You can replace this with actual terms of service content or redirect
+        alert('Terms of Service\n\nBy using Wanderlust, you agree to these terms and conditions governing the use of our travel accommodation platform.\n\nFor detailed terms, please contact us at top4rules@gmail.com');
+    } catch (error) {
+        console.error('Error showing terms of service:', error);
+        alert('Terms of service information is currently unavailable. Please contact us at top4rules@gmail.com for more information.');
+    }
+}
+
+// Add hover effects for social links
+document.addEventListener('DOMContentLoaded', function() {
+    const socialLinks = document.querySelectorAll('.f-socials a');
+    
+    socialLinks.forEach(link => {
+        link.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.2)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+        });
+        
+        link.addEventListener('click', function(e) {
+            // Add click feedback
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+        });
+    });
+});
+</script>
